@@ -128,11 +128,11 @@ class ApplicationController extends Controller
                 ]);
             }
 
+            $disk = config('filesystems.default');
             $file = $validated['cv'];
             $originalName = $file->getClientOriginalName();
-            
-            $path = $file->storeAs("applications/{$user->id}", $originalName, $originalName = 'local');
-            // $path = $validated['cv']->store("applications/{$user->id}", 'local');
+
+            $path = $file->storeAs("applications/{$user->id}", $originalName, $disk);
             if ($path === false) {
                 throw new \RuntimeException('Berkas CV tidak dapat disimpan.');
             }
@@ -189,10 +189,10 @@ class ApplicationController extends Controller
     {
         Gate::authorize('view', $application);
 
-        abort_unless(Storage::disk('local')->exists($application->cv_path), 404);
+        $disk = config('filesystems.default');
 
-        $namaFile = basename($application->cv_path);
+        abort_unless(Storage::disk($disk)->exists($application->cv_path), 404);
 
-        return Storage::disk('local')->download($application->cv_path);
+        return Storage::disk($disk)->download($application->cv_path);
     }
 }

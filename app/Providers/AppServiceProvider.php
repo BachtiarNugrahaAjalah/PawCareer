@@ -15,6 +15,7 @@ use App\Policies\JobPostingPolicy;
 use App\Policies\PositionPolicy;
 use App\Policies\RequisitionPolicy;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -32,6 +33,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
+
         Gate::policy(Division::class, DivisionPolicy::class);
         Gate::policy(Position::class, PositionPolicy::class);
         Gate::policy(Requisition::class, RequisitionPolicy::class);
