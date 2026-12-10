@@ -54,6 +54,7 @@ class AuthController extends Controller
 
             return back()->withErrors([
                 'email' => 'Akun Anda telah dinonaktifkan. Silakan hubungi HRD.',
+                
             ])->onlyInput('email');
         }
 
